@@ -1,0 +1,391 @@
+---
+title: "Specify Companion Application"
+subtitle: "Platform Modernisation, Workflow Consolidation and Future Automation"
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    footer: "Specify Companion Application | High-Level Overview"
+
+    slide-number: c/t
+    show-slide-number: all
+    transition: fade
+    background-transition: fade
+    width: 1280
+    height: 720
+    margin: 0.08
+    center: false
+    controls: true
+    progress: true
+    history: false
+    hash: true
+    embed-resources: true
+title-slide-attributes:
+    data-background-image: assets/logo-rbgv.svg
+    data-background-size: 220px
+    data-background-position: right 60px bottom 50px
+---
+
+## Purpose
+
+::: {.lead-box}
+The Specify Companion Application extends the capabilities of the Specify Collections Management System through workflow support, document generation, integration services, data quality management, and event-driven automation.
+:::
+
+- National Herbarium of Victoria (MEL)
+- Companion to the Specify Collections Management System
+- Replacement of a legacy application running on Ubuntu 16 and PHP 5.3
+- Foundation for future workflow automation, data quality assurance and integrations
+
+## Background
+
+::: {.lead-box}
+The existing companion application has supported collection management workflows at the National Herbarium of Victoria (MEL) since 2011 and remains operationally critical.
+:::
+
+- Originally developed to fill gaps in Specify functionality.
+- Expected that most functionality would eventually move into Specify.
+- Some functionality has since been incorporated into Specify.
+- Many institution-specific workflows remain better implemented outside the core CMS.
+- The need for these capabilities has not diminished over time.
+- Legacy infrastructure now presents an increasing operational risk.
+
+## Why Modernise?
+
+:::::: {.columns}
+::::: {.column width="33%"}
+:::: {.panel-box .danger style="height: 310px;"}
+::: {.h3} 
+Technical Risk 
+:::
+
+- Ubuntu 16
+- PHP 5.3
+- Unsupported platform
+- Increasing maintenance burden
+::::
+:::::
+
+::::: {.column width="33%"}
+:::: {.panel-box .warning style="height: 310px;"}
+::: {.h3} 
+Operational Risk 
+:::
+
+- Critical business processes depend on it
+- Label production
+- Loan workflows
+- Collection operations
+- Integration services
+::::
+:::::
+
+::::: {.column width="33%"}
+:::: {.panel-box .warning style="height: 310px;"}
+::: {.h3} 
+Evolution Constraint 
+:::
+
+- Difficult to evolve
+- New requirements continue to emerge
+- Automation and integration opportunities remain
+::::
+:::::
+::::::
+
+## Scope Overview
+
+::::: {.workstream-grid}
+:::: {.workstream-item}
+::: {.ws-badge}
+Operations
+:::
+::: {.h3}
+Collection Workflows
+:::
+
+- MEL numbers
+- Record sets
+- Loans
+- Exchanges
+
+::::
+
+:::: {.workstream-item}
+::: {.ws-badge}
+Documents
+:::
+::: {.h3}
+Printing & Reporting
+:::
+
+- Duplicate labels
+- Thermal labels
+- Transaction documents
+- Exports
+
+::::
+
+:::: {.workstream-item}
+::: {.ws-badge}
+Platform
+:::
+::: {.h3}
+Automaton & Integration
+:::
+
+- Event processing
+- Data quality
+- APIs
+- Future automation
+
+::::
+:::::
+
+## Priority Roadmap
+
+| Priority | Objective | Deliverables |
+|-----------|-----------|-------------|
+| P1 | Replace critical operational functions | SSO, MEL Numbers, Record Sets, Labels, Transaction Documentation |
+| P2 | Consolidate transaction workflows | Loans, Incoming Loans, Exchange Data Export |
+| P3 | Establish the event-driven automation platform | Event Processing Platform |
+| P4 | Improve data quality | FQCM and Data Quality Framework |
+| P5 | Expand integration capabilities | Custom API |
+| P6 | Support specialist collection workflows | DNA Import, Damage & Destructive Sampling |
+
+::: {style="margin: -5em 0;"}
+
+```{dot}
+digraph roadmap {
+    graph [
+        bgcolor="transparent"
+    ];
+
+    rankdir=LR;
+
+    node [
+        shape=box
+        style="rounded,filled"
+    ];
+
+    p1 [label="P1\nOperational\nFunctions"];
+    p2 [label="P2\nTransaction\nWorkflows"];
+    p3 [label="P3\nEvent Platform"];
+    p4 [label="P4\nData Quality"];
+    p5 [label="P5\nIntegrations"];
+    p6 [label="P6\nSpecialist\nWorkflows"];
+
+    p1 -> p2 -> p3 -> p4 -> p5 -> p6;
+}
+```
+
+:::
+
+## Strategic Shift
+
+::: {.lead-box}
+**Single Sign-On** establishes who is interacting with the platform. **Event Processing** establishes what is happening within Specify. Together they enable the Companion Application to work alongside Specify as an integrated component of the Collections Management System.
+:::
+
+::: {style="margin-top: -0.5em"}
+
+```{dot}
+digraph strategy {
+    graph [
+        bgcolor="transparent"
+    ];
+
+    rankdir=TB;
+
+    node [shape=box style="rounded,filled"];
+
+    specify [
+        label="Specify"
+        fillcolor="#2F5D50"
+        fontcolor="white"
+    ];
+
+    sso [
+        label="Single Sign-On\n(Who)"
+        fillcolor="#D9E8E2"
+    ];
+
+    events [
+        label="Event Processing\n(What)"
+        fillcolor="#D9E8E2"
+    ];
+
+    platform [
+        label="Specify Companion Platform"
+        fillcolor="#A5533D"
+        fontcolor="white"
+    ];
+
+    automation [label="Workflow\nAutomation"];
+    quality [label="Data\nQuality"];
+    integrations [label="Integrations"];
+    APIs [label="APIs"];
+    reporting [label="Reporting"];
+
+    sso -> specify;
+    specify -> events;
+
+    sso -> platform;
+    events -> platform;
+
+    platform -> automation;
+    platform -> quality;
+    platform -> integrations;
+    platform -> APIs;
+    platform -> reporting;
+}
+```
+
+:::
+
+## Long-Term Vision
+
+::: {.lead-box}
+A unified platform supporting collection management, publication, conservation and biodiversity informatics workflows.
+:::
+```{dot}
+digraph vision {
+
+    graph [
+        bgcolor="transparent"
+        ranksep=0.7
+        nodesep=0.4
+    ];
+
+    rankdir=LR;
+    splines=ortho;
+
+    node [
+        shape=box
+        style="rounded,filled"
+        fontname="Arial"
+    ];
+
+    companion [
+        label="Specify Companion\nApplication"
+        fillcolor="#1F4D3B"
+        fontcolor="white"
+        penwidth=2
+    ];
+
+    roadmap [
+        label="Delivery\nRoadmap"
+        fillcolor="#D9D9D9"
+    ];
+
+    future [
+        label="Future\nOpportunities"
+        fillcolor="#C77B57"
+        fontcolor="white"
+    ];
+
+    conservation [
+        label="Conservation\nPlatforms"
+        fillcolor="#C77B57"
+        fontcolor="white"
+    ];
+
+    operations [
+        label="Collection\nOperations"
+        fillcolor="#EFEFEF"
+    ];
+
+    documents [
+        label="Labels &\nDocuments"
+        fillcolor="#EFEFEF"
+    ];
+
+    loans [
+        label="Loans &\nExchanges"
+        fillcolor="#EFEFEF"
+    ];
+
+    events [
+        label="Event\nProcessing"
+        fillcolor="#EFEFEF"
+    ];
+
+    quality [
+        label="Data\nQuality"
+        fillcolor="#EFEFEF"
+    ];
+
+    apis [
+        label="APIs &\nIntegrations"
+        fillcolor="#EFEFEF"
+    ];
+
+    avh [
+        label="AVH Dataset\nPublication"
+        fillcolor="#F3DDD1"
+    ];
+
+    vcsb [
+        label="Victorian Conservation\nSeed Bank"
+        fillcolor="#F3DDD1"
+    ];
+
+    research [
+        label="Conservation\nResearch"
+        fillcolor="#F3DDD1"
+    ];
+
+    companion -> roadmap;
+    companion -> future;
+
+    roadmap -> operations;
+    roadmap -> documents;
+    roadmap -> loans;
+    roadmap -> events;
+    roadmap -> quality;
+    roadmap -> apis;
+
+    future -> avh;
+    future -> conservation;
+
+    conservation -> vcsb;
+    conservation -> research;
+}
+```
+
+## Benefits
+
+:::: {.benefit-item}
+::: {.h3}
+Reduced Operational Risk
+:::
+Retire unsupported infrastructure while preserving critical workflows.
+::::
+
+:::: {.benefit-item}
+::: {.h3}
+Improved Maintainability
+:::
+Remove technological barriers that have prevented the Companion Application from evolving and enable continued development of workflows, automation and integrations.
+::::
+
+:::: {.benefit-item}
+::: {.h3}
+Foundation for Innovation
+:::
+Provide a platform for automation, integrations and biodiversity data services.
+::::
+
+## Recommendation
+
+:::: {.callout-summary}
+::: {.h3}
+Proposed Direction
+:::
+
+- **Replace** critical operational functionality first.
+- **Consolidate** collection workflows into a single platform.
+- **Modernise** through event-driven automation.
+- **Extend** with data quality services and APIs.
+- **Retire** the legacy companion application once replacement functionality is available.
+
+::::

@@ -1,8 +1,14 @@
-# Specify Bystander Application Replacement
+# Specify Companion Application Replacement
+
+## Background
+
+The Specify Companion Application replaces a legacy application that has supported collection management workflows at the National Herbarium of Victoria (MEL) since 2011.
+
+The original intention was that much of this functionality would eventually be incorporated into Specify. While some workflows have since moved into Specify, experience has shown that a number of collection management, reporting, integration and automation requirements are better implemented outside the core Collections Management System.
 
 ## Purpose
 
-The Specify Bystander Application provides functionality that is either unavailable in the core Specify Collections Management System or better implemented outside it. The replacement application will be developed using Laravel, Inertia and React and will become the integration and workflow platform surrounding Specify at the National Herbarium of Victoria (MEL).
+The Specify Companion Application extends the capabilities of the Specify Collections Management System through workflow support, document generation, integration services, data quality management, and event-driven automation. The replacement application will be developed using Laravel, Inertia and React and will become the integration and workflow platform surrounding Specify at the National Herbarium of Victoria (MEL).
 
 ---
 
@@ -333,18 +339,41 @@ Low
 
 # Suggested Delivery Phases
 
-| Phase | Deliverables |
-|---------|-------------|
-| Phase 1 | Single Sign-On, MEL Number Management, Record Set Management, Duplicate Labels |
-| Phase 2 | Thermal Label Printing, Transaction Documentation |
-| Phase 3 | Loan Management, Non-MEL Loans, Exchange Data Export |
-| Phase 4 | Event System |
-| Phase 5 | FQCM and Data Quality Framework |
-| Phase 6 | Custom API |
-| Phase 7 | DNA Import and Damage Reporting |
-| Future | IPT Replacement, Victorian Conservation Seed Bank, Additional Integrations |
-
+| Priority | Objective | Deliverables |
+|----------|-----------|-------------|
+| P1 | Replace critical operational functions | Single Sign-On, MEL Number Management, Record Set Management, Duplicate Labels, Thermal Label Printing, Transaction Documentation |
+| P2 | Consolidate transaction workflows | Loan Management, Incoming Loan Management (Non-MEL Loans), Exchange Data Export |
+| P3 | Establish the automation platform | Event Processing Platform |
+| P4 | Improve data quality | FQCM and Data Quality Framework |
+| P5 | Expand integration capabilities | Custom API |
+| P6 | Support specialist collection workflows | DNA Import, Damage and Destructive Sampling Management |
+| Future | Additional strategic initiatives | IPT Replacement, Victorian Conservation Seed Bank, Additional Integrations |
 ---
+
+# Prioritisation
+
+The primary objective of this project is to replace the legacy Specify Companion Application running on unsupported infrastructure while maintaining business continuity.
+
+Priorities are therefore based on operational dependency and the ability to decommission the legacy application, rather than solely on strategic value.
+
+| Priority | Capability | Rationale |
+|-----------|-----------|-----------|
+| P1 | Authentication and Authorisation | Foundation for all user-facing functionality. |
+| P1 | Duplicate Labels | Existing operational dependency. |
+| P1 | Thermal Label Printing | Existing operational dependency. |
+| P1 | Transaction Documentation | Existing operational dependency. |
+| P1 | MEL Number Management | Core collection management workflow. |
+| P1 | Record Set Management | Existing operational dependency. |
+| P2 | Loan Management | Important workflow that can coexist with the legacy application during transition. |
+| P2 | Incoming Loans | Important workflow that can coexist with the legacy application during transition. |
+| P2 | Exchange Data Export | Supports existing specimen exchange workflows. |
+| P3 | Event Processing Platform | Strategic architectural capability. |
+| P3 | Data Quality Framework (FQCM) | Builds on the Event Processing Platform. |
+| P4 | Custom API | Strategic integration capability. |
+| P4 | DNA Data Import | User-facing enhancement. |
+| P4 | Damage and Destructive Sampling Management | User-facing enhancement. |
+| Future | IPT Replacement | Separate strategic initiative. |
+| Future | Victorian Conservation Seed Bank | Separate strategic initiative. |
 
 # Potential Epics
 

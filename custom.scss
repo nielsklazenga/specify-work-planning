@@ -1,0 +1,322 @@
+/*-- scss:defaults --*/
+
+// Botanical & Executive Color Palette (RBGV-inspired deep forest, eucalyptus, warm stone, and terracotta accents)
+$rbgv-forest:      #1b3b2b;
+$rbgv-forest-mid:  #2c5943;
+$rbgv-sage:        #e8f0ec;
+$rbgv-sage-border: #bfd3c8;
+$rbgv-ochre:       #d97706; // Brighter golden-amber warning
+$rbgv-ochre-bg:    #fef3c7;
+$rbgv-crimson:     #dc2626; // Clearer, more distinct danger red
+$rbgv-crimson-bg:  #fee2e2;
+$rbgv-slate:       #1e293b;
+$rbgv-muted:       #475569;
+$rbgv-bg:          #fafaf8;
+$rbgv-card-bg:     #ffffff;
+$rbgv-border:      #cbd5e1;
+
+// RevealJS Theme Variables
+$body-bg:          $rbgv-bg;
+$body-color:       $rbgv-slate;
+$presentation-font-size-root: 26px;
+$presentation-font-family-sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+$presentation-heading-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+$presentation-heading-color: $rbgv-forest;
+$presentation-heading-font-weight: 700;
+$presentation-heading-line-height: 1.15;
+$link-color:       $rbgv-forest-mid;
+
+/*-- scss:rules --*/
+
+.reveal {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+// Title Slide Styling
+#title-slide {
+  box-sizing: border-box;
+  max-width: 100%;
+  text-align: left;
+  padding: 2.5rem 4.25rem 2.5rem 3rem; // Extra right padding clears the next arrow
+  background: linear-gradient(135deg, $rbgv-forest 0%, $rbgv-forest-mid 100%);
+  color: #ffffff;
+  border-radius: 12px;
+
+  .title {
+    color: #ffffff;
+    font-size: 2.2em;
+    font-weight: 800;
+    line-height: 1.12;
+    margin-bottom: 0.4em;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    color: #d1fae5;
+    font-size: 1.15em;
+    font-weight: 400;
+    margin-bottom: 1.6em;
+  }
+
+  .quarto-title-authors,
+  .date {
+    color: #e2e8f0;
+    font-size: 0.85em;
+    font-weight: 500;
+  }
+}
+
+// Standard Slide Headers
+.reveal .slides section h2 {
+  font-size: 1.45em;
+  border-bottom: 3px solid $rbgv-forest;
+  padding-bottom: 0.25em;
+  margin-bottom: 0.65em;
+  letter-spacing: -0.015em;
+}
+
+.reveal .slides section h3 {
+  font-size: 0.98em;
+  color: $rbgv-forest;
+  margin-top: 0;
+  margin-bottom: 0.35em;
+}
+
+.reveal .slides section p,
+.reveal .slides section li {
+  font-size: 0.84em;
+  line-height: 1.42;
+}
+
+.reveal .slides section ul {
+  margin-left: 1.1em;
+}
+
+.reveal .slides section li {
+  margin-bottom: 0.38em;
+}
+
+// Lead Executive Summary Box
+.lead-box {
+  background-color: $rbgv-sage;
+  border-left: 6px solid $rbgv-forest;
+  padding: 0.75em 1.1em;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 0.9em;
+  font-size: 0.92em;
+  font-weight: 500;
+  color: $rbgv-forest;
+}
+
+// Metric Cards (Slide 1)
+.metric-card {
+  background: $rbgv-card-bg;
+  border: 1px solid $rbgv-border;
+  border-top: 5px solid $rbgv-forest;
+  border-radius: 8px;
+  padding: 0.85em 0.95em;
+  height: 100%;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+
+  &.alert {
+    border-top-color: $rbgv-crimson;
+    h3 { color: $rbgv-crimson; }
+  }
+
+  &.primary {
+    border-top-color: $rbgv-forest;
+  }
+
+  &.secondary {
+    border-top-color: $rbgv-ochre;
+    h3 { color: $rbgv-ochre; }
+  }
+}
+
+// Problem Statement Panels (Slide 2)
+.panel-box {
+  background: $rbgv-card-bg;
+  border: 1px solid $rbgv-border;
+  border-radius: 8px;
+  padding: 0.85em 1em;
+  height: 100%;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+
+  &.danger {
+    border-left: 8px solid $rbgv-crimson;
+    h3 { color: $rbgv-crimson; }
+  }
+
+  &.warning {
+    border-left: 8px solid $rbgv-ochre;
+    h3 { color: $rbgv-ochre; }
+  }
+}
+
+// Workstream 3-Column Grid (Slide 3)
+.workstream-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85em;
+  margin-top: 0.5em;
+}
+
+.workstream-item {
+  background: $rbgv-card-bg;
+  border: 1px solid $rbgv-sage-border;
+  border-radius: 8px;
+  padding: 0.85em 0.95em;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+
+  .ws-badge {
+    display: inline-block;
+    background-color: $rbgv-forest;
+    color: #ffffff;
+    font-size: 0.65em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.2em 0.65em;
+    border-radius: 4px;
+    margin-bottom: 0.45em;
+  }
+
+  h3 {
+    font-size: 0.95em;
+    margin-bottom: 0.45em;
+  }
+
+  li {
+    font-size: 0.78em !important;
+    line-height: 1.36 !important;
+  }
+}
+
+// Benefit Cards (Slide 4)
+.benefit-item {
+  background: $rbgv-card-bg;
+  border: 1px solid $rbgv-border;
+  border-left: 5px solid $rbgv-forest-mid;
+  border-radius: 6px;
+  padding: 0.75em 0.95em;
+  margin-bottom: 0.75em;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+
+  h3 {
+    font-size: 0.92em;
+    margin-bottom: 0.25em;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.8em !important;
+  }
+}
+
+// Alternatives Table (Slide 5)
+.reveal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76em;
+  margin-top: 0.4em;
+  background: $rbgv-card-bg;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+
+  thead th {
+    background-color: $rbgv-forest;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.6em 0.75em;
+    border-bottom: 2px solid $rbgv-forest;
+  }
+
+  tbody td {
+    padding: 0.58em 0.75em;
+    border-bottom: 1px solid $rbgv-border;
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+
+  tbody tr:last-child {
+    background-color: $rbgv-sage;
+    font-weight: 500;
+  }
+}
+
+// Final Summary Callout (Slide 7)
+.callout-summary {
+  background: $rbgv-forest;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 1.1em 1.2em;
+  box-shadow: 0 4px 12px rgba(27, 59, 43, 0.18);
+
+  h3 {
+    color: #d1fae5 !important;
+    font-size: 1.05em !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 0.35em;
+    margin-bottom: 0.6em;
+  }
+
+  li {
+    color: #f8fafc;
+    font-size: 0.84em !important;
+    margin-bottom: 0.55em !important;
+  }
+
+  strong {
+    color: #a7f3d0;
+  }
+}
+
+// Slide Number & Progress Bar
+.reveal .slide-number {
+  font-size: 0.55em;
+  color: $rbgv-muted;
+  background: transparent;
+}
+
+.reveal .progress span {
+  background: $rbgv-forest;
+}
+
+.reveal .slides section .columns > .column > p:first-child {
+  font-size: 1.05em;
+  line-height: 1.25;
+  margin-bottom: 0.45em;
+
+  strong {
+    font-weight: 700;
+    color: $rbgv-forest;
+  }
+}
+
+.reveal .slide-logo {
+  height: 110px !important;
+  max-height: 110px !important;
+  max-width: none !important;
+  bottom: 18px !important;
+  right: 95px !important; // Keeps clear of the bottom-right navigation arrows
+}
+
+.reveal .slides section .columns.spacious-cols {
+  display: flex;
+  gap: 2.5rem;
+
+  .column {
+    flex: 1 1 0;
+    width: auto !important;
+    min-width: 0;
+  }
+}
+
+.h3 {
+  font-size: 1.25em;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  line-height: 1.2;
+}
