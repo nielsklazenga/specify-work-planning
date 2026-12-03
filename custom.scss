@@ -320,3 +320,49 @@ $link-color:       $rbgv-forest-mid;
   margin-bottom: 0.6rem;
   line-height: 1.2;
 }
+
+
+.process-list {
+  ul {
+    box-sizing: border-box;
+    width: 100%;
+    list-style: none;
+    margin: 0 !important;
+    margin-bottom: 1.5rem !important;
+    padding: 0 !important;
+  }
+
+  li {
+    background: $rbgv-bg;
+    border: 1px solid lighten($rbgv-border, 5%);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    padding-left: 3rem;
+    margin-left: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  &.fixed-height li {
+    min-height: 60px;
+  }
+
+  li::before {
+    content: "▶";
+    color: lighten($rbgv-muted, 30%);
+    margin-left: -2rem;
+    margin-right: 1.2rem;
+    vertical-align: middle;
+  }
+}
+
+.reveal ul ul {
+  font-size: $presentation-font-size-root;
+}
+
+.reveal table tbody tr:nth-child(odd) {
+  background-color: $rbgv-bg;
+}
+
+.reveal table tbody tr:nth-child(even) {
+  background-color: lighten($rbgv-bg, 2%);
+}

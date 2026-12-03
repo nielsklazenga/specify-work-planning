@@ -1,0 +1,447 @@
+---
+title: "Specify Companion Application"
+subtitle: "Functional Review and Modernisation Roadmap"
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    footer: "Specify Companion Application | The Nitty-Gritty"
+    slide-number: c/t
+    show-slide-number: all
+    transition: fade
+    background-transition: fade
+    width: 1280
+    height: 720
+    margin: 0.08
+    center: false
+    controls: true
+    progress: true
+    history: false
+    hash: true
+    embed-resources: true
+title-slide-attributes:
+  data-background-image: assets/logo-rbgv.svg
+  data-background-size: 220px
+  data-background-position: right 60px bottom 50px
+---
+
+## Background
+
+::: {.process-list} 
+
+- The Companion Application has supported MEL collection-management workflows since 2011.
+- The original intention was that much of its functionality would eventually be incorporated into Specify.
+- While some functionality has moved into Specify, many reporting, workflow, integration and automation requirements remain better implemented outside the core Collections Management System.
+- The scope of these requirements has continued to grow rather than diminish.
+- The Companion Application should therefore be viewed as a long-term component of the MEL collections-management ecosystem. 
+
+:::
+
+::: {.lead-box}
+The objective is not to eliminate the Companion Application, but to modernise it and make full use of its capabilities. 
+:::
+
+---
+
+## Single Sign-On
+
+::: {.process-list}
+
+- The modernised Companion Application will support editing, workflow management and other authenticated functions.
+- Authentication is therefore a requirement rather than an optional feature.
+- Separate usernames and passwords for each application would create unnecessary friction for users.
+- Microsoft Entra ID already provides the identity used to access the RBGV network and Microsoft 365 services.
+- The same identity can be used across the Companion Application, Specify, the Image Portal and future systems.
+
+:::
+
+::: {.lead-box}
+
+Single Sign-On provides the security and permissions required by a modern application while minimising impact on users through a single identity that they already use every day.
+
+:::
+
+---
+
+## Event Processing Platform
+
+::: {.process-list}
+
+- Many workflows are currently implemented using database triggers and scheduled procedures.
+- Database triggers work well for simple updates but become increasingly difficult to maintain as workflows become more complex.
+- Scheduled procedures currently scan records looking for changes that require further processing.
+- Detecting changes by scanning records and comparing timestamps can be fragile and difficult to troubleshoot when something is missed.
+- Specify already records all changes in its audit log, providing a reliable source of workflow events.
+
+:::
+
+::: {.lead-box}
+
+The Event Processing Platform uses the Specify audit log as the source of truth, allowing workflows to respond directly to recorded changes rather than periodically searching for them.
+
+:::
+
+---
+
+## Event Processing: Current and Future Uses
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+::: {.h3}
+Current Uses
+:::
+
+- Storage assignment
+- Label cheat fields
+  - Type status string
+  - Determination qualifier string
+  - Mixed sheet string
+- Collection synchronisation
+  - Incoming Exchange
+  - Vic. Ref. Set
+  - Victorian Conservation Seed Bank (VCSB)
+
+
+:::
+
+::: {.column width="50%"}
+
+::: {.h3}
+Future Opportunities
+:::
+
+- Data quality monitoring (FQCM)
+- User notifications
+- Exception reporting
+- Integration services
+- Additional collection workflows
+- Further workflow automation and remediation
+
+:::
+
+::::
+
+::: {.lead-box}
+
+The Event Processing Platform begins by replacing existing trigger- and scheduler-based workflows but provides a foundation for future automation across the collections-management ecosystem.
+
+:::
+
+---
+
+## FQCM and Workflow Monitoring
+
+::: {.process-list}
+
+- The FQCM currently performs a range of data-quality checks across the collections database.
+- Many checks are computationally expensive because the system must repeatedly search for issues across large numbers of records.
+- Users are often required to actively run checks and review reports to discover problems.
+- The Event Processing Platform makes it possible to record issues as they occur rather than repeatedly searching for them later.
+- FQCM can then become a central platform for data quality, workflow monitoring and exception reporting.
+- The framework can be extended to support external data-quality and completeness standards such as TDWG's BDQ (Biodiversity Data Quality) and MIDS (Minimum Information in a Digital Specimen) standards.
+
+:::
+
+::: {.lead-box}
+
+By recording workflow events and quality issues when they occur, FQCM can provide faster feedback, better performance and more effective reporting.
+
+:::
+
+---
+
+## Collection Operations
+
+:::: {.columns .spacious-cols}
+::: {.column width=50%}
+::: {.h3}
+MEL Number Management
+:::
+
+::: {.process-list .fixed-height}
+
+- Allocates catalogue number ranges to staff and external users.
+- Tracks use of MEL numbers in the system.
+- Existing functionality is mature, reliable and remains an important part of collection operations.
+
+:::
+:::
+
+::: {.column width=50%}
+::: {.h3}
+Record Set Management
+:::
+
+::: {.process-list .fixed-height}
+
+- The Record Set Creator allows barcode scanners to create Specify Record Sets directly from specimen barcodes.
+- Record Sets are used extensively by curation staff but can be difficult to manage once they accumulate.
+- Single Sign-On provides an opportunity to introduce a Record Set Dashboard for users.
+
+:::
+:::
+::::
+
+
+
+::: {.lead-box}
+
+Collection Operations focuses on maintaining proven functionality while providing better self-service tools for Record Set management.
+
+:::
+
+
+---
+
+## Labels & Reports
+
+::: {.process-list}
+
+- All labels and reports were originally generated by the Companion Application using TCPDF.
+- Standard specimen labels have since been moved into Specify.
+- Specimen packets are now generated directly by Specify.
+- Duplicate labels remain outside Specify because Specify cannot generate multiple labels from a quantity field.
+- Thermal label printing emerged as a new requirement with the introduction of Zebra printers.
+- While transaction documentation could be moved into Specify, keeping it in the Companion Application provides greater flexibility and reduces customisation within the Collections Management System.
+
+:::
+
+::: {.lead-box}
+
+Specify now handles standard labels and packets effectively, while the Companion Application focuses on specialised labelling, reporting and document-generation workflows.
+
+:::
+
+---
+
+## Labels & Reports: Proposed Implementation
+
+| Output | Format | System |
+|----------|----------|----------|
+| Standard specimen labels | PDF | Specify |
+| Specimen packets | PDF | Specify |
+| Duplicate labels | PDF | Companion Application (for now) |
+| Thermal labels | ZPL | Companion Application |
+| Loan & Exchange paperwork | PDF | Companion Application |
+| Loan & Exchange preparation lists | PDF | Companion Application |
+| Non-MEL loan paperwork | PDF | Companion Application |
+| Envelopes | PDF | Companion Application |
+| Parcel labels | PDF | Companion Application |
+
+---
+
+## Loans and Exchange
+
+::: {.h3}
+Current Functionality
+:::
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+::: {.process-list .fixed-height}
+
+- Loan Finder finds loans based on institution and, optionally, year.
+- Loan Returner supports the return of loans in part or whole.
+- Messy Loan Sorter handles mixed returned loan consignments.
+
+:::
+
+:::
+
+::: {.column width="50%"}
+
+::: {.process-list .fixed-height}
+
+- Incoming Loans manages non-MEL loans.
+- Exchange Data Export generates specimen data accompanying exchanged material.
+- Existing functionality is valuable but has evolved as a collection of separate tools.
+
+:::
+
+:::
+
+::::
+
+::: {.lead-box}
+
+The long-term objective is to retain all existing functionality while bringing loans, exchanges and related workflows together into a more coherent and integrated platform.
+
+:::
+
+---
+
+## Attachments
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+::: {.h3}
+Images
+:::
+
+::: {.process-list}
+
+- Extended Specimen images
+- Location images
+- Agent images
+- Images intended for sharing and publication
+- Managed through the Image Portal and DAMS (Canto)
+
+:::
+
+:::
+
+::: {.column width="50%"}
+
+::: {.h3}
+Collection Documentation
+:::
+
+::: {.process-list}
+
+- Permits
+- Loan and Exchange paperwork
+- Loan and Exchange preparation lists
+- Collection-related PDFs
+- Continue to be managed within Specify
+
+:::
+
+:::
+
+::::
+
+::: {.lead-box}
+
+Images and media assets will be managed through the Image Portal and DAMS, while collection-management documents will continue to be managed using Specify's Attachment system.
+
+:::
+
+---
+
+## Integrated Pest Management (IPM)
+
+::: {.process-list}
+
+- Currently managed through the Conserv. Description and Conserv. Event tables in Specify.
+- IPM can remain in its current location.
+- Recent versions of Specify allow Conserv. Description records to be linked directly to Preparations.
+- Linking IPM activities to Preparations provides a more accurate representation of the physical specimen being treated.
+- Existing spreadsheet-based import workflows should be reviewed.
+
+:::
+
+::: {.lead-box}
+
+IPM remains in its current location while benefiting from the ability to join directly to Preparation. 
+
+:::
+
+---
+
+## Destructive Sampling
+
+::: {.process-list}
+
+- Currently managed through the Conserv. Description and Conserv. Event tables in Specify.
+- Material Sample table provides a more appropriate location for recording destructive sampling activities.
+- Locating destructive sampling in the Material Sample table makes destructive sampling actions more visible in the system.
+- Locating destructive sampling in the Material Sample table creates clearer relationships with Loans and DNA Sequences.
+- Existing spreadsheet-based import workflows should be reviewed.
+
+:::
+
+::: {.lead-box}
+
+Material Sample provides a more natural location for Destructive Sampling in the improved Specify data model.
+
+:::
+
+---
+
+## DNA Sequence Metadata
+
+::: {.process-list}
+
+- Since our implementation of DNA Sequences the GGBN Material Sample has been introduced into the Specify data model.
+- Our 'DNA Isolate' Prep. Type has become a Material Sample Type.
+- Proposed relocation of Destructive Sampling to Material Sample provides opportunities to associate DNA Sequences and Destructive Sampling events.
+- Requirements have likely changed.
+
+:::
+
+::: {.lead-box}
+
+Existing DNA Sequence imports, metadata and workflows need to be reviewed.
+
+:::
+
+---
+
+## Proposed Retirements and Relocations
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+::: {.h3}
+Move Elsewhere
+:::
+
+::: {.process-list}
+
+- Standard specimen labels → Specify
+- Specimen packets → Specify
+- Image management → Image Portal / DAMS
+- UTM/AMG/MGA conversion → Geo API
+
+:::
+
+:::
+
+::: {.column width="50%"}
+
+::: {.h3}
+Review for Retirement
+:::
+
+::: {.process-list}
+
+- MEL Census
+- Other low-value utilities identified during review
+
+:::
+
+:::
+
+::::
+
+::: {.lead-box}
+
+The modernisation process should simplify the Companion Application by retaining what adds value, relocating what belongs elsewhere and retiring functionality that is no longer required.
+
+:::
+
+---
+
+## Conclusion
+
+::: {.process-list}
+
+- The Companion Application remains an essential part of the MEL collections-management ecosystem.
+- Existing functionality should be retained while modernising the underlying platform.
+- Single Sign-On, Event Processing and FQCM provide the foundation for future development.
+- Several workflows can now be aligned more closely with improvements in the Specify data model.
+- Some areas, particularly DNA Sequence management, require further business analysis.
+
+:::
+
+::: {.lead-box}
+
+The Companion Application should be modernised as a long-term platform for collection-management workflows, reporting, integration and automation.
+
+:::
