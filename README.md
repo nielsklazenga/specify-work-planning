@@ -1,4 +1,4 @@
-# Specify Companion Application Replacement
+# Specify Companion Application Rebuild
 
 ## Background
 
@@ -6,13 +6,15 @@ The Specify Companion Application replaces a legacy application that has support
 
 The original intention was that much of this functionality would eventually be incorporated into Specify. While some workflows have since moved into Specify, experience has shown that a number of collection management, reporting, integration and automation requirements are better implemented outside the core Collections Management System.
 
+The scope of these requirements has continued to grow rather than diminish. The Companion Application should therefore be viewed as a long-term component of the MEL collections-management ecosystem rather than a temporary workaround for limitations in Specify.
+
 ## Purpose
 
-The Specify Companion Application extends the capabilities of the Specify Collections Management System through workflow support, document generation, integration services, data quality management, and event-driven automation. The replacement application will be developed using Laravel, Inertia and React and will become the integration and workflow platform surrounding Specify at the National Herbarium of Victoria (MEL).
+The Specify Companion Application extends the capabilities of the Specify Collections Management System through workflow support, document generation, integration services, data quality management, and event-driven automation.
 
 ---
 
-# Vision
+## Vision
 
 The new application will:
 
@@ -24,11 +26,11 @@ The new application will:
 
 ---
 
-# Scope
+## Scope
 
-## 1. Label and Document Generation
+### Labels and Reports
 
-### 1.1 Duplicate Labels
+#### Duplicate Labels
 
 Generate PDF labels for specimens requiring multiple copies.
 
@@ -47,7 +49,7 @@ Specify cannot print multiple labels based on a quantity field in a Collection O
 
 ---
 
-### 1.2 Thermal Label Printing
+#### Thermal Label Printing
 
 Generate and print Zebra printer labels using ZPL.
 
@@ -70,7 +72,7 @@ Specify's PDF-based printing workflow produces poor-quality output on thermal la
 
 ---
 
-### 1.3 Transaction Documentation
+#### Transaction Documentation
 
 Generate loan, exchange and shipping paperwork.
 
@@ -95,9 +97,9 @@ Provides greater flexibility and consolidates transaction-related reporting outs
 
 ---
 
-## 2. Collection Operations
+### Infrastructure
 
-### 2.1 MEL Number Management
+#### MEL Number Management
 
 Assign MEL catalogue number blocks to staff and external users.
 
@@ -113,7 +115,7 @@ Maintains accountability and traceability of catalogue number assignment.
 
 ---
 
-### 2.2 Record Set Management
+#### Record Set Management
 
 Manage Specify Record Sets from barcode lists.
 
@@ -126,13 +128,46 @@ Manage Specify Record Sets from barcode lists.
 
 **Future enhancement**
 
-Expand to a full Record Set Manager when single sign-on is available.
+- Expand to a full Record Set Manager when single sign-on is available
+- Introduce user-facing Record Set Dashboards
+- Support self-service Record Set management
+- Distinguish between user-managed and system-managed Record Sets
 
 ---
 
-## 3. Loans and Exchanges
+### Data Quality and Validation
 
-### 3.1 Outgoing Loan Management
+#### Fancy Quality Control Machine (FQCM)
+
+The Fancy Quality Control Machine (FQCM) provides data quality monitoring, workflow monitoring and exception reporting.
+
+The Event Processing Platform will allow quality issues and workflow exceptions to be recorded when they occur rather than discovered retrospectively through periodic checks.
+
+**Current checks**
+
+- Curation consistency
+- Temporal consistency
+- Missing related records
+
+**Future checks**
+
+- TDWG Biodiversity Data Quality (BDQ) validations
+- Minimum Information about a Digital Specimen (MIDS) completeness measures
+- Spatial quality tests
+- Workflow exception monitoring
+- User notifications
+- Escalation workflows
+- Operational dashboards
+
+**Future architecture**
+
+Validation results will be recorded incrementally through the Event System rather than generated retrospectively.
+
+---
+
+### Loans and Exchange
+
+#### Outgoing Loan Management
 
 Modules:
 
@@ -146,7 +181,7 @@ Supports herbarium-specific loan workflows, including partial returns and mixed-
 
 ---
 
-### 3.2 Incoming Loan Management
+#### Incoming Loan Management
 
 Equivalent functionality for non-MEL loans.
 
@@ -156,7 +191,7 @@ Consolidate all transaction workflows into a common framework.
 
 ---
 
-### 3.3 Exchange Data Export
+#### Exchange Data Export
 
 Generate specimen data exports accompanying exchanged specimens.
 
@@ -166,92 +201,106 @@ Uses AVH/IPT publication logic with exchange-specific filtering.
 
 ---
 
-## 4. Data Quality and Validation
+### Collection Operations
 
-### 4.1 Fancy Quality Control Machine (FQCM)
+#### Integrated Pest Management (IPM)
 
-Perform automated biodiversity collection data quality checks.
+IPM remains within the existing conservation framework.
 
-**Current checks**
+Recent versions of Specify allow Conservation Description records to join directly to Preparations..
 
-- Curation consistency
-- Temporal consistency
-- Missing related records
-
-**Future checks**
-
-- TDWG Biodiversity Data Quality (BDQ) validations
-- Minimum Information about a Digital Specimen (MIDS) completeness measures
-- Spatial quality tests
-
-**Future architecture**
-
-Validation results will be recorded incrementally through the Event System rather than generated retrospectively.
+Existing spreadsheet-based import workflows should be reviewed.
 
 ---
 
-## 5. DNA Data Import
+#### Destructive Sampling
 
-Import DNA-related data via spreadsheets.
+Material Sample provides a more natural location for Destructive Sampling in the improved Specify data model.
 
-**Functions**
+Locating Destructive Sampling within Material Sample:
+- Places it within the Preparation hierarchy
+- Improves visibility within the system
+- Creates clearer relationships with Loans
+- Creates clearer relationships with DNA Sequences
 
-- DNA sequence import
-- GenBank accession import
-- Material Sample creation
-
-**Status**
-
-Requirements to be reviewed with users before implementation.
+Existing spreadsheet-based import workflows should be reviewed.
 
 ---
 
-## 6. Damage and Destructive Sampling Management
+### DNA Sequence Metadata
 
-Import specimen damage assessments and destructive sampling records.
+Current functionality includes:
 
-**Future improvements**
+- Creation of DNASequence and DNASequenceRun records from spreadsheet data
+- Linking DNA Sequences and associated identifiers to specimen records
 
-- Continue managing conservation records
-- Migrate destructive sampling management to Material Samples where appropriate
-- Improve linkage with Loans and Preparations
+The current implementation should be reviewed in light of changes to the Specify data model and potential changes in requirements since the functionality was originally developed.
 
 ---
 
-## 7. Event Processing Platform
+### Security and Identity
 
-### Strategic Capability
+#### Single Sign-On
+
+Single Sign-On will provide a common identity across the Companion Application, Specify, the Image Portal and future systems using Microsoft Entra ID.
+
+**Technology**
+
+- Laravel Socialite
+- Microsoft Entra ID
+- Spatie Laravel Permission
+
+**Benefits**
+
+- Centralised authentication
+- Role-based authorisation
+- Support for future editing functions
+
+---
+
+### Event Processing Platform
+
+#### Strategic Capability
 
 The Event System is the most significant new architectural component.
 
 **Purpose**
 
-Replace database triggers and stored procedures with a maintainable event-driven framework.
+Replace trigger- and scheduler-based workflows with an audit-log-driven processing framework.
+
+The Event Processing Platform will use Specify audit log records as the source of truth for workflow automation and integration.
 
 **Data source**
 
 - SpAuditLog
 - SpAuditLogField
 
-**Initial use cases**
+**Current use cases**
 
-- Storage location assignment
+- Storage assignment
 - Label cheat-field maintenance
-- Type-status generation
-- Determination qualifier generation
-- Collection transfer workflows
-- GeoCoordDetail updates
-- Data quality monitoring
+  - Type status string
+  - Determination qualifier string
+  - Mixed sheet string
+- Collection synchronisation
+  - Incoming Exchange
+  - Victorian Reference Set
+  - Victorian Conservation Seed Bank
 
 **Future use**
 
-Provide a platform for workflow automation throughout the Collections Management System.
+- Data quality monitoring (FQCM)
+- User notifications
+- Exception reporting
+- Integration services
+- Additional collection workflows
+- Further workflow automation and remediation
 
 ---
 
-## 8. Integration Services
+### Integration Services
 
-### 8.1 Custom API
+#### Custom API
 
 Provide APIs for downstream systems.
 
@@ -270,27 +319,7 @@ Provide APIs for downstream systems.
 
 ---
 
-## 9. Security and Identity
-
-### Single Sign-On
-
-Provide authentication through Microsoft Entra ID.
-
-**Technology**
-
-- Laravel Socialite
-- Microsoft Entra ID
-- Spatie Laravel Permission
-
-**Benefits**
-
-- Centralised authentication
-- Role-based authorisation
-- Support for future editing functions
-
----
-
-# Out of Scope
+## Out of Scope
 
 The following functionality will move to other systems or be retired.
 
@@ -303,11 +332,11 @@ The following functionality will move to other systems or be retired.
 
 ---
 
-# Future Opportunities
+## Future Opportunities
 
 The following capabilities are desirable but not required for the initial replacement project.
 
-## IPT Replacement
+### IPT Replacement
 
 **Objectives**
 
@@ -322,7 +351,7 @@ Low
 
 ---
 
-## Victorian Conservation Seed Bank
+### Victorian Conservation Seed Bank
 
 **Objectives**
 
@@ -337,7 +366,7 @@ Low
 
 ---
 
-# Suggested Delivery Phases
+## Suggested Delivery Phases
 
 | Priority | Objective | Deliverables |
 |----------|-----------|-------------|
@@ -350,7 +379,7 @@ Low
 | Future | Additional strategic initiatives | IPT Replacement, Victorian Conservation Seed Bank, Additional Integrations |
 ---
 
-# Prioritisation
+## Prioritisation
 
 The primary objective of this project is to replace the legacy Specify Companion Application running on unsupported infrastructure while maintaining business continuity.
 
@@ -375,7 +404,7 @@ Priorities are therefore based on operational dependency and the ability to deco
 | Future | IPT Replacement | Separate strategic initiative. |
 | Future | Victorian Conservation Seed Bank | Separate strategic initiative. |
 
-# Potential Epics
+## Potential Epics
 
 The following areas are likely to become major project epics:
 
@@ -386,15 +415,4 @@ The following areas are likely to become major project epics:
 5. Integration APIs
 6. Authentication and Authorisation
 7. Collection Operations
-8. DNA and Conservation Data Management
-
-Each epic should subsequently be defined with:
-
-- Business value
-- Stakeholders
-- Dependencies
-- Priority
-- Risks
-- Success criteria
-- Acceptance criteria
-- Estimated effort
+8. DNA Metadata Management
