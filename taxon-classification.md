@@ -95,7 +95,7 @@ Only structural changes require updating the paths:
 
 Individual updates take milliseconds. A complete rebuild is also sufficiently fast to be practical.
 
-### Querying with Materialized Paths
+### Querying with materialized paths
 
 The materialized path can be used to query both descendants and ancestors of a taxon. Depending on the purpose of the query, the taxon itself can either be included or excluded.
 
@@ -386,15 +386,16 @@ For example, retrieve all taxa belonging to Myrtaceae:
 ```sql
 select *
 from specify_aux.higher_classification
-where Family = 'Myrtaceae';
+where family = 'Myrtaceae';
 ```
 
 Or join the classification to the Specify taxon table:
 
 ```sql
 select
-    t.TaxonID,
-    t.FullName,
+    t.TaxonID as id,
+    t.FullName as scientific_name,
+    t.Author as scientific_name_authorship, 
     c.kingdom,
     c.phylum,
     c.class,
