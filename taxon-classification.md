@@ -45,10 +45,6 @@ The double separators distinguish complete TaxonIDs and allow prefix matching wi
 ```sql
 start transaction;
 
-update taxon
-set Text10 = null
-where (AcceptedID is null or AcceptedID = TaxonID);
-
 with recursive cte as (
     select
         t.TaxonID,
