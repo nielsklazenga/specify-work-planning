@@ -183,11 +183,11 @@ where t.Text10 like
 
 The prefix comparison includes the selected taxon itself and all its descendants.
 
-In testing, this query returned approximately 53,000 collection records in 6 seconds.
+In testing, this query returned approximately 53,000 rows in 6 seconds.
 
 #### Querying higher classification
 
-The materialized path can also be used to retrieve the ancestors of a taxon.
+The materialized path can also be used to retrieve the higher classification of a taxon.
 
 ```sql
 select Text10
