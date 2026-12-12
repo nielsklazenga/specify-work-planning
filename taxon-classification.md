@@ -11,7 +11,7 @@ This document describes two complementary approaches to querying the hierarchy:
 
 The flattened classification is stored in an auxiliary table and refreshed using a stored procedure.
 
-The implementation uses MariaDB and has been tested against a Specify database containing approximately 175,000 taxon records.
+The implementation uses MariaDB and has been tested against a Specify database containing approximately 175,000 `taxon` records.
 
 ## Database organisation
 
@@ -95,14 +95,74 @@ Only structural changes require updating the paths:
 
 Individual updates take milliseconds. A complete rebuild is also sufficiently fast to be practical.
 
-### Querying collection objects
+### Querying with Materialized Paths
+
+The materialized path can be used to query both descendants and ancestors of a taxon. Depending on the purpose of the query, the taxon itself can either be included or excluded.
+
+The double-dot notation allows these distinctions to be made using simple `LIKE` expressions.
+
+#### Descendants
+
+To retrieve all descendants of a taxon, excluding the taxon itself:
+
+```sql
+select t.TaxonID, t.FullName
+from taxon t
+where t.Text10 like '.1..208559..70582..70583..244364..244366..209429..244371..244372..209437..104246..104251..104271..%';
+```
+
+The additional period before `%` ensures that the path must continue beyond the selected taxon.
+
+To include the taxon itself:
+
+```sql
+select t.TaxonID, t.FullName
+from taxon t
+where t.Text10 like '.1..208559..70582..70583..244364..244366..209429..244371..244372..209437..104246..104251..104271.%';
+```
+
+Removing the additional period allows the selected taxon's path to match as well.
+
+Both queries can use the index on `Text10`.
+
+#### Ancestors
+
+To retrieve all ancestors of a taxon, excluding the taxon itself:
+
+```sql
+select t.TaxonID, t.FullName
+from taxon t
+where '.1..208559..70582..70583..244364..244366..209429..244371..244372..209437..115401..115540..116213..117181.'
+    like concat(t.Text10, '.%')
+order by length(t.Text10);
+```
+
+The additional period after `Text10` requires the supplied path to continue beyond the ancestor's path.
+
+To include the taxon itself:
+
+```sql
+select t.TaxonID, t.FullName
+from taxon t
+where '.1..208559..70582..70583..244364..244366..209429..244371..244372..209437..115401..115540..116213..117181.'
+    like concat(t.Text10, '%')
+order by length(t.Text10);
+```
+
+Removing the additional period allows the selected taxon to match as well.
+
+Unlike the descendant queries, these queries cannot efficiently use the index on `Text10`, because the indexed column is part of the expression on the right-hand side of `LIKE`.
+
+#### Querying collection objects
 
 Retrieve the materialized path for the required taxon:
 
 ```sql
 select t.Text10
 from taxon t
-where t.FullName = 'Acacia';
+where t.FullName = 'Acacia'; 
+
+-- .1..208559..70582..70583..244364..244366..209429..244371..244372..209437..104246..104251..104271.
 ```
 
 Then use the path to retrieve collection objects:
@@ -129,15 +189,16 @@ The prefix comparison includes the selected taxon itself and all its descendants
 
 In testing, this query returned approximately 53,000 collection records in 6 seconds.
 
-
-### Querying higher classification
+#### Querying higher classification
 
 The materialized path can also be used to retrieve the ancestors of a taxon.
 
 ```sql
 select Text10
 from taxon
-where FullName = 'Eucalyptus regnans';
+where FullName = 'Eucalyptus regnans'; 
+
+-- .1..208559..70582..70583..244364..244366..209429..244371..244372..209437..115401..115540..116213..117181.
 ```
 
 ```sql
