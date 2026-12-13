@@ -32,7 +32,7 @@ In MariaDB, schemas and databases are equivalent. When Specify migrates to Postg
 
 ### Creating the paths
 
-The `Text10` field in the Specify `taxon` table stores a materialized path consisting of TaxonIDs.
+The `Text10` field in the Specify `taxon` table is used to stores a materialized path consisting of TaxonIDs.
 
 Each TaxonID is enclosed in periods, resulting in paths such as:
 
