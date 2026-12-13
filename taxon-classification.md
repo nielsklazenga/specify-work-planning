@@ -268,7 +268,6 @@ with recursive classification as (
         on t.ParentID = c.TaxonID
     join melisr.taxontreedefitem tdi
         on t.TaxonTreeDefItemID = tdi.TaxonTreeDefItemID
-    where t.AcceptedID is null or t.AcceptedID = t.TaxonID
 )
 select
     TaxonID as id,
@@ -347,7 +346,6 @@ begin
             on t.ParentID = c.TaxonID
         join melisr.taxontreedefitem tdi
             on t.TaxonTreeDefItemID = tdi.TaxonTreeDefItemID
-        where t.AcceptedID is null or t.AcceptedID = t.TaxonID
     )
     select
         TaxonID as id,
@@ -392,16 +390,16 @@ select
     t.TaxonID as id,
     t.FullName as scientific_name,
     t.Author as scientific_name_authorship, 
-    c.kingdom,
-    c.phylum,
-    c.class,
-    c.`order`,
-    c.family,
-    c.genus,
-    c.higher_classification
+    cl.kingdom,
+    cl.phylum,
+    cl.class,
+    cl.`order`,
+    cl.family,
+    cl.genus,
+    cl.higher_classification
 from melisr.taxon t
-join specify_aux.higher_classification c
-    on t.TaxonID = c.TaxonID;
+join specify_aux.higher_classification cl
+    on t.TaxonID = cl.id;
 ```
 
 ## Performance
