@@ -408,11 +408,11 @@ The following performance figures were observed during development.
 
 | Operation | Result |
 |---|---|
-| Rebuild materialized paths | 175,000 records in approximately 11 seconds |
-| Query collection objects for Acacia | 53,000 records in approximately 6 seconds |
+| Rebuild materialized paths | 175,000 records in approximately 4 seconds |
+| Query collection objects for Acacia | 56,000 records in approximately 10 seconds |
 | Generate flattened classification using recursive CTE | 175,000 records in approximately 650 ms |
-| Create classification table and primary key | Less than 1 second |
-| Refresh indexed classification table using stored procedure | Approximately 4.5 seconds |
+| Create classification table and primary key | Approximately 4 seconds |
+| Refresh indexed classification table using stored procedure | Approximately 6 seconds |
 
 These results demonstrate that recursive CTEs can efficiently generate flattened classifications directly in MariaDB.
 
