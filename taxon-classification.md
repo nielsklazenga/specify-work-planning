@@ -177,13 +177,34 @@ join collectingevent ce
     on co.CollectingEventID = ce.CollectingEventID
 join locality l
     on ce.LocalityID = l.LocalityID
-where t.Text10 like
+where 
+    co.CollectionID = 4
+    and d.IsCurrent = true
+    and t.Text10 like
     '.1..208559..70582..70583..244364..244366..209429..244371..244372..209437..104246..104251..104271.%';
 ```
 
 The prefix comparison includes the selected taxon itself and all its descendants.
 
-In testing, this query returned approximately 53,000 rows in 6 seconds.
+In testing, this query returned 40,471 rows in 4.6 seconds.
+
+In the Specify Query Builder, the query looks like this:
+
+![alt text](assets/taxon-co-query-materialized-path.png)
+
+and the result like this:
+
+![alt text](assets/taxon-co-query-materialized-path-result.png)
+
+Note that the number of results equals the number of results with the above query in a MariaDB client.
+
+The current query:
+
+![alt text](assets/taxon-co-query.png)
+
+Retrieves only 1070 results:
+
+![alt text](assets/taxon-co-query-result.png)
 
 #### Querying higher classification
 
@@ -232,69 +253,24 @@ create database if not exists specify_aux;
 ```
 
 ```sql
-create table specify_aux.higher_classification as
-with recursive classification as (
-    select
-        t.TaxonID,
-        t.ParentID,
-        t.FullName,
-        cast(null as char(4096)) as higher_classification,
-        cast(if(tdi.Name = 'Kingdom', t.FullName, null) as char(255)) as kingdom,
-        cast(if(tdi.Name = 'Phylum', t.FullName, null) as char(255)) as phylum,
-        cast(if(tdi.Name = 'Class', t.FullName, null) as char(255)) as class,
-        cast(if(tdi.Name = 'Order', t.FullName, null) as char(255)) as `order`,
-        cast(if(tdi.Name = 'Family', t.FullName, null) as char(255)) as family,
-        cast(if(tdi.Name = 'Genus', t.FullName, null) as char(255)) as genus
-    from melisr.taxon t
-    join melisr.taxontreedefitem tdi
-        on t.TaxonTreeDefItemID = tdi.TaxonTreeDefItemID
-    where t.ParentID is null
+create table if not exists specify_aux.higher_classification (
+    id int not null,
+    kingdom varchar(255),
+    phylum varchar(255),
+    class varchar(255),
+    `order` varchar(255),
+    family varchar(255),
+    genus varchar(255),
+    higher_classification text,
 
-    union all
-
-    select
-        t.TaxonID,
-        t.ParentID,
-        t.FullName,
-        concat_ws(' / ', c.higher_classification, c.FullName),
-        if(tdi.Name = 'Kingdom', t.FullName, c.kingdom),
-        if(tdi.Name = 'Phylum', t.FullName, c.phylum),
-        if(tdi.Name = 'Class', t.FullName, c.class),
-        if(tdi.Name = 'Order', t.FullName, c.`order`),
-        if(tdi.Name = 'Family', t.FullName, c.family),
-        if(tdi.Name = 'Genus', t.FullName, c.genus)
-    from melisr.taxon t
-    join classification c
-        on t.ParentID = c.TaxonID
-    join melisr.taxontreedefitem tdi
-        on t.TaxonTreeDefItemID = tdi.TaxonTreeDefItemID
-)
-select
-    TaxonID as id,
-    FullName as scientific_name,
-    kingdom,
-    phylum,
-    class,
-    `order`,
-    family,
-    genus,
-    higher_classification
-from classification;
-```
-
-The `CHAR(255)` casts are necessary because MariaDB determines the column types of a recursive CTE from its initial query.
-
-### Add indexes
-
-```sql
-alter table specify_aux.higher_classification
-    add primary key (id),
-    add index idx_kingdom (kingdom),
-    add index idx_phylum (phylum),
-    add index idx_class (`class`),
-    add index idx_order (`order`),
-    add index idx_family (family),
-    add index idx_genus (genus);
+    primary key (id),
+    index idx_kingdom (kingdom),
+    index idx_phylum (phylum),
+    index idx_class (class),
+    index idx_order (`order`),
+    index idx_family (family),
+    index idx_genus (genus)
+);
 ```
 
 ### Create the refresh procedure
@@ -348,16 +324,15 @@ begin
             on t.TaxonTreeDefItemID = tdi.TaxonTreeDefItemID
     )
     select
-        TaxonID as id,
-        FullName as scientific_name,
-        kingdom,
-        phylum,
-        class,
-        `order`,
-        family,
-        genus,
-        higher_classification
-    from classification;
+	    TaxonID as id,
+	    kingdom,
+	    phylum,
+	    class,
+	    `order`,
+	    family,
+	    genus,
+	    higher_classification
+	from classification;
 
     commit;
 end //
@@ -389,7 +364,8 @@ Or join the classification to the Specify taxon table:
 select
     t.TaxonID as id,
     t.FullName as scientific_name,
-    t.Author as scientific_name_authorship, 
+    t.Author as scientific_name_authorship,
+    tdi.Name as taxon_rank,
     cl.kingdom,
     cl.phylum,
     cl.class,
@@ -398,6 +374,7 @@ select
     cl.genus,
     cl.higher_classification
 from melisr.taxon t
+join taxontreedefitem tdi on t.TaxonTreeDefItemID = tdi.TaxonTreeDefItemID
 join specify_aux.higher_classification cl
     on t.TaxonID = cl.id;
 ```
@@ -409,7 +386,7 @@ The following performance figures were observed during development.
 | Operation | Result |
 |---|---|
 | Rebuild materialized paths | 175,000 records in approximately 4 seconds |
-| Query collection objects for Acacia | 56,000 records in approximately 10 seconds |
+| Query collection objects for Acacia | 40,000 records in approximately 10 seconds |
 | Generate flattened classification using recursive CTE | 175,000 records in approximately 650 ms |
 | Create classification table and primary key | Approximately 4 seconds |
 | Refresh indexed classification table using stored procedure | Approximately 6 seconds |
